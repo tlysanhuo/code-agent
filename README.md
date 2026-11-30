@@ -103,6 +103,12 @@ flowchart LR
 
 ![OPD 样本效率](reports/ppt-assets/chart-opd-efficiency-v3.png)
 
+### W&B 训练曲线
+
+![Qwen3.5-9B 的 SFT 训练损失和 GSPO 训练批次平均奖励](reports/ppt-assets/wandb-training-curves.png)
+
+[SFT 训练记录](https://wandb.ai/3120252125-/code-agent-dense-mainline/runs/46hg4r4a) · [GSPO 训练记录](https://wandb.ai/3120252125-/code-agent-dense-mainline/runs/zqygv1ri)
+
 ## 工程实现要点
 
 - **训练栈**：THUDM/slime（钉 commit `4c193f1f`，工作树零修改）+ Megatron-LM +
