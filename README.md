@@ -109,6 +109,12 @@ flowchart LR
 
 [SFT 训练记录](https://wandb.ai/3120252125-/code-agent-dense-mainline/runs/46hg4r4a) · [GSPO 训练记录](https://wandb.ai/3120252125-/code-agent-dense-mainline/runs/zqygv1ri)
 
+## 扩展实验 · RSI 与 Harness²
+
+固定 Qwen3.5-9B 权重，通过修改 DeepSeek Harness 的常驻指令研究解题策略。
+GLM-5.3-Flash 已基于 40 道 SWE-Gym 题的 160 条历史轨迹生成候选指令。
+9B 配对评测尚未进行，解题率变化未知。详见 [实验摘要与候选指令](reports/rsi/harness2-archive-20261228/README.md)。
+
 ## 工程实现要点
 
 - **训练栈**：THUDM/slime（钉 commit `4c193f1f`，工作树零修改）+ Megatron-LM +

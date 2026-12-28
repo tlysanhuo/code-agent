@@ -1,0 +1,60 @@
+{
+  "date_utc": "2026-12-28",
+  "editor_model": "glm-5.3-flash",
+  "elapsed_seconds": 4549,
+  "source_split": "SWE-Gym/train",
+  "plan_sha256": "ef4a27b1a0aa1775dc38bd515bb4d394781a08251c77d80ac90f34a2e55fdb7e",
+  "harness_id": "abbdb62eb78ca641",
+  "status": "unscored candidate",
+  "downstream_evaluation": null,
+  "batches": [
+    {
+      "batch": "batch-020",
+      "issues": 8,
+      "traces": 32,
+      "mixed_issues": 6,
+      "sessions": 2,
+      "tokens": 4866628
+    },
+    {
+      "batch": "batch-021",
+      "issues": 8,
+      "traces": 32,
+      "mixed_issues": 3,
+      "sessions": 1,
+      "tokens": 4398049
+    },
+    {
+      "batch": "batch-030",
+      "issues": 8,
+      "traces": 32,
+      "mixed_issues": 3,
+      "sessions": 1,
+      "tokens": 1818880
+    },
+    {
+      "batch": "batch-041",
+      "issues": 8,
+      "traces": 32,
+      "mixed_issues": 2,
+      "sessions": 1,
+      "tokens": 2508847
+    },
+    {
+      "batch": "batch-053",
+      "issues": 8,
+      "traces": 32,
+      "mixed_issues": 2,
+      "sessions": 1,
+      "tokens": 1813177
+    }
+  ],
+  "usage": {
+    "input_uncached": 834714,
+    "cache_read": 14354304,
+    "cache_write": 0,
+    "output": 47588,
+    "reasoning": 168975,
+    "total": 15405581
+  }
+}
