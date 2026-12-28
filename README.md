@@ -111,9 +111,32 @@ flowchart LR
 
 ## 扩展实验 · RSI 与 Harness²
 
-固定 Qwen3.5-9B 权重，通过修改 DeepSeek Harness 的常驻指令研究解题策略。
-GLM-5.3-Flash 已基于 40 道 SWE-Gym 题的 160 条历史轨迹生成候选指令。
-9B 配对评测尚未进行，解题率变化未知。详见 [实验摘要与候选指令](reports/rsi/harness2-archive-20261228/README.md)。
+**从历史解题记录里，能学出更好的 Agent 工作方法吗？** 本项目在递归自我改进（RSI）方向上，用 [Harness²](https://github.com/google-research/harness2/tree/6868817518876de8fd170c6a8354daca273b6191) 迭代 DeepSeek Harness（DSH）每次解题前读取的指令。GLM-5.3-Flash 负责分析轨迹和改写指令，Qwen3.5-9B 是后续执行评测的模型。本轮沿用历史轨迹，没有更新权重。
+
+```mermaid
+flowchart TD
+    A["历史输入 · SWE-Gym 40 题 × 每题 4 次尝试"] --> B["取下一批 · 8 道题的题面、轨迹和补丁"]
+    C["初始指令 · 检查源码并做最小修复"] --> D["GLM 比较同题尝试，改写 DSH 指令并引用证据"]
+    B --> D
+    D --> E{"指令文件、经验格式与引用通过校验？"}
+    E -->|首次未通过| F["附上错误，重试一次"]
+    F --> D
+    E -->|通过| G["保存新版指令和经验笔记"]
+    G -->|携带指令和笔记进入下一批| B
+    G -->|五批完成| H["冻结候选 · 系统提示词和工具指南"]
+    H -.-> I["待验证 · 固定 9B 权重和预算，比较原版与候选"]
+```
+
+| 环节 | 本次运行的输入与输出 |
+|---|---|
+| [输入](reports/rsi/harness2-archive-20261228/inputs.json) | 从 535 题、2,136 条轨迹中选出 5 个完整批次。16 道题有成败对照。编辑器能看到动作、工具返回和补丁，阅读提示不标胜负。 |
+| [逐批改进](reports/rsi/harness2-archive-20261228/README.md#逐批改进) | 每批用上一版指令和已有笔记分析新的历史材料，输出新版 Markdown 和一条包含适用场景、建议、证据的经验。第 020 批重试一次，共 6 次会话。 |
+| [最终产物](reports/rsi/harness2-archive-20261228/candidate/) | [系统提示词](reports/rsi/harness2-archive-20261228/candidate/systemprompt.md) 规定解题步骤，[工具指南](reports/rsi/harness2-archive-20261228/candidate/tool_descriptions/tool_guidance.md) 说明如何定位源码、处理工具错误和验证修改。两份文件均未接入默认配置。 |
+| [运行记录](reports/rsi/harness2-archive-20261228/summary.json) | 用时 1 小时 15 分 49 秒，含缓存读取共 15,405,581 tokens。候选指纹为 `abbdb62eb78ca641`。 |
+
+**一条规则是怎么来的？** 第 041 批中，Moto 的一次尝试在原有测试失败后换跑了另一项测试。第二项通过了，原来的失败仍没解释。GLM 把“先对照题意解释失败，再继续验证”写进了系统提示词。可查看[轨迹、改动与独立判分](reports/rsi/harness2-archive-20261228/README.md#实例与判分)。
+
+**9B 的解题率变化仍待配对评测。** 下一步让同一检查点在未参与学习的题目上分别使用原版和候选指令，比较新增解决、退化和净变化。
 
 ## 工程实现要点
 
