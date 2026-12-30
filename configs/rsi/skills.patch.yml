@@ -1,0 +1,10 @@
+- insert:
+    - id: rsi-skills
+      name: '@deepseek-ai/dsh-skill'
+    - id: rsi-skills-filesystem
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        includeDefaultRoots: false
+        customSkillDirs: !!js '[process.env.RSI_SKILL_DIR]'
+    - id: rsi-tool-skill
+      name: '@deepseek-ai/dsh-tool-skill'
